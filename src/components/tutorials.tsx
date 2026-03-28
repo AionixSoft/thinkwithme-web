@@ -1,32 +1,45 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play, Clock } from "lucide-react";
+import { Play, Clock, BookOpen, Settings, Shield, Image } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-const videos = [
+interface Video {
+  title: string;
+  desc: string;
+  duration: string;
+  icon: LucideIcon;
+  gradient: string;
+}
+
+const videos: Video[] = [
   {
     title: "Getting Started",
     desc: "Install, set up your first hotkey, and make your first transcription in under 2 minutes.",
     duration: "2:00",
-    thumb: null,
+    icon: BookOpen,
+    gradient: "from-violet-600/20 via-purple-600/10 to-transparent",
   },
   {
     title: "AI Providers Setup",
     desc: "Connect OpenAI, Claude, or Gemini with your API keys and switch between them.",
     duration: "3:30",
-    thumb: null,
+    icon: Settings,
+    gradient: "from-blue-600/20 via-indigo-600/10 to-transparent",
   },
   {
     title: "Stealth Mode Deep Dive",
     desc: "How capture protection works, system tray access, and when to use it.",
     duration: "4:15",
-    thumb: null,
+    icon: Shield,
+    gradient: "from-emerald-600/20 via-teal-600/10 to-transparent",
   },
   {
     title: "Screenshot Analysis",
     desc: "Capture your screen, specific windows, or drag-and-drop images for AI analysis.",
     duration: "2:45",
-    thumb: null,
+    icon: Image,
+    gradient: "from-amber-600/20 via-orange-600/10 to-transparent",
   },
 ];
 
@@ -40,10 +53,10 @@ export default function Tutorials() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
             Learn in <span className="gradient-text">minutes</span>
           </h2>
-          <p className="text-muted max-w-md mx-auto">
+          <p className="text-muted max-w-md mx-auto text-lg">
             Short, focused guides to get the most out of ThinkWithMe.
           </p>
         </motion.div>
@@ -57,22 +70,29 @@ export default function Tutorials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="group rounded-2xl overflow-hidden bg-card border border-border hover:border-accent/30 transition-all duration-300"
+              className="group rounded-2xl overflow-hidden bg-card border border-border hover:border-accent/30 transition-all duration-500"
             >
-              {/* Video placeholder */}
-              <div className="relative aspect-video bg-zinc-900 flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent" />
-                <div className="w-14 h-14 rounded-full glass flex items-center justify-center group-hover:bg-accent/20 transition-all group-hover:scale-110">
-                  <Play size={22} className="text-accent ml-1" />
+              <div className={`relative aspect-video flex items-center justify-center bg-gradient-to-br ${v.gradient}`}>
+                <div className="absolute inset-0 dot-grid opacity-30" />
+
+                <v.icon
+                  size={48}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/[0.04]"
+                  strokeWidth={1}
+                />
+
+                <div className="relative w-16 h-16 rounded-full glass flex items-center justify-center group-hover:scale-110 group-hover:bg-accent/20 transition-all duration-500">
+                  <Play size={24} className="text-accent ml-1" />
                 </div>
-                <div className="absolute bottom-3 right-3 flex items-center gap-1 text-xs text-muted bg-black/60 px-2 py-1 rounded-md">
-                  <Clock size={12} />
+
+                <div className="absolute bottom-3 right-3 flex items-center gap-1.5 text-xs text-muted glass px-2.5 py-1 rounded-lg">
+                  <Clock size={11} />
                   {v.duration}
                 </div>
               </div>
 
               <div className="p-5">
-                <h3 className="font-semibold mb-1 group-hover:text-accent transition-colors">
+                <h3 className="font-semibold mb-1 group-hover:text-accent transition-colors duration-300">
                   {v.title}
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">{v.desc}</p>
