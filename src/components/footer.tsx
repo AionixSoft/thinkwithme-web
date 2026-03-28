@@ -85,7 +85,7 @@ export default function Footer() {
 
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} ThinkWithMe. All rights reserved.
+            &copy; 2026 ThinkWithMe. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-xs text-muted">
             <a href="#" className="hover:text-foreground transition-colors">Privacy</a>

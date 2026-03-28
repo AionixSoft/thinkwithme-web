@@ -4,9 +4,9 @@
   --color-background: #050507;
   --color-foreground: #fafafa;
   --color-muted: #a1a1aa;
-  --color-border: #1e1e24;
-  --color-card: #0c0c10;
-  --color-card-hover: #141418;
+  --color-border: #1a1a22;
+  --color-card: #0a0a10;
+  --color-card-hover: #111118;
   --color-accent: #8b5cf6;
   --color-accent-light: #a78bfa;
   --color-accent-dim: rgba(139, 92, 246, 0.08);
@@ -29,13 +29,11 @@ body {
   color: #fff;
 }
 
-/* --- Reusable effects --- */
-
 .glass {
-  background: rgba(12, 12, 16, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(46, 46, 56, 0.5);
+  background: rgba(12, 12, 18, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .gradient-text {
@@ -57,7 +55,7 @@ body {
   background: linear-gradient(
     135deg,
     rgba(139, 92, 246, 0.6),
-    rgba(59, 130, 246, 0.2),
+    rgba(59, 130, 246, 0.25),
     rgba(139, 92, 246, 0.15)
   );
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -68,75 +66,81 @@ body {
 
 .glow {
   box-shadow:
-    0 0 80px -20px rgba(139, 92, 246, 0.3),
-    0 0 30px -10px rgba(139, 92, 246, 0.15);
+    0 0 80px -20px rgba(139, 92, 246, 0.35),
+    0 0 30px -10px rgba(139, 92, 246, 0.2);
 }
 
-.glow-sm {
-  box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.2);
+.glow-subtle {
+  box-shadow: 0 0 60px -15px rgba(139, 92, 246, 0.15);
 }
-
-/* --- Dot grid background --- */
 
 .dot-grid {
   background-image: radial-gradient(
     circle,
-    rgba(139, 92, 246, 0.12) 1px,
+    rgba(139, 92, 246, 0.15) 1px,
     transparent 1px
   );
-  background-size: 32px 32px;
+  background-size: 28px 28px;
 }
 
-/* --- Animations --- */
+.noise {
+  position: relative;
+}
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(139, 92, 246, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  transition: opacity 0.5s;
+  opacity: 0;
+}
+.card-shine:hover::after {
+  opacity: 1;
+}
 
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
 }
 
 @keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.05);
-  }
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.08); }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-@keyframes typing-cursor {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(139, 92, 246, 0.08) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
+.animate-reveal {
+  animation: reveal-up 0.7s ease-out both;
 }

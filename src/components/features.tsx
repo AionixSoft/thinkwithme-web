@@ -31,18 +31,16 @@ const features: Feature[] = [
     icon: Brain,
     title: "Multi-Provider AI",
     desc: "OpenAI, Claude, or Gemini. Switch on the fly. Your keys, your choice.",
-    span: "sm:col-span-1",
   },
   {
     icon: EyeOff,
     title: "Stealth Mode",
-    desc: "Invisible to screen capture and recording. Hidden from taskbar. Tray-only access.",
-    span: "sm:col-span-1",
+    desc: "Invisible to screen capture. Hidden from taskbar. Tray-only access.",
   },
   {
     icon: Camera,
     title: "Screenshot Analysis",
-    desc: "Capture your screen or any window and send it to AI for instant analysis. Supports drag-and-drop images directly into the chat.",
+    desc: "Capture your screen or any window and send it to AI for instant visual analysis. Drag-and-drop images too.",
     span: "sm:col-span-2",
   },
   {
@@ -53,7 +51,7 @@ const features: Feature[] = [
   {
     icon: Zap,
     title: "Auto-Send",
-    desc: "Transcriptions go straight to AI, or compose first.",
+    desc: "Transcriptions go straight to AI, or compose and edit first.",
   },
   {
     icon: Monitor,
@@ -63,28 +61,31 @@ const features: Feature[] = [
   {
     icon: Eye,
     title: "Modern Dashboard",
-    desc: "Markdown rendering, chat history, export to MD/JSON.",
+    desc: "Markdown rendering, chat history, export to MD/JSON/TXT.",
   },
 ];
 
 export default function Features() {
   return (
     <section id="features" className="relative py-32 px-6">
-      <div className="absolute inset-0 dot-grid opacity-20" />
+      <div className="absolute inset-0 dot-grid opacity-15" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
 
       <div className="relative mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent mb-4 font-medium">Features</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">
             Everything you need,
             <br />
             <span className="gradient-text">nothing you don&apos;t</span>
           </h2>
-          <p className="text-muted max-w-lg mx-auto text-lg">
+          <p className="text-muted max-w-lg mx-auto text-lg leading-relaxed">
             Built for power users who value speed, privacy, and simplicity.
           </p>
         </motion.div>
@@ -93,24 +94,22 @@ export default function Features() {
           {features.map((f, i) => (
             <motion.div
               key={f.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className={`group relative rounded-2xl p-6 bg-card border border-border overflow-hidden
-                hover:border-accent/40 transition-all duration-500 ${f.span || ""}`}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
+              className={`group relative rounded-2xl p-6 bg-card border border-white/[0.04]
+                card-shine noise transition-all duration-500 hover:border-accent/20
+                hover:translate-y-[-2px] ${f.span || ""}`}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute -bottom-16 -right-16 w-40 h-40 rounded-full bg-accent/[0.06] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div className="absolute -bottom-20 -right-20 w-48 h-48 rounded-full bg-accent/[0.03] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
               <div className="relative z-10">
-                <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-300">
-                  <f.icon size={20} className="text-accent" />
+                <div className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center mb-5 group-hover:bg-accent/10 group-hover:border-accent/20 transition-all duration-500">
+                  <f.icon size={20} className="text-muted group-hover:text-accent transition-colors duration-500" />
                 </div>
-                <h3 className="font-semibold text-[15px] mb-2 group-hover:text-accent-light transition-colors duration-300">
-                  {f.title}
-                </h3>
-                <p className="text-sm text-muted leading-relaxed">{f.desc}</p>
+                <h3 className="font-semibold text-[15px] mb-2 tracking-tight">{f.title}</h3>
+                <p className="text-[13px] text-muted leading-relaxed">{f.desc}</p>
               </div>
             </motion.div>
           ))}
